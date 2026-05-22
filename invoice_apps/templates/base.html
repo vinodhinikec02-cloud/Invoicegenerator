@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Invoice System</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #f5f7fa;
+            margin: 0;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #2c7be5;
+            color: white;
+            padding: 15px 30px;
+        }
+
+        .navbar h2 {
+            margin: 0;
+            display: inline-block;
+        }
+
+        .nav-links {
+            float: right;
+        }
+
+        .nav-links a {
+            color: white;
+            margin-left: 15px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Container */
+        .container {
+            width: 85%;
+            margin: 30px auto;
+        }
+
+        /* Card */
+        .card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #2c7be5;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 8px 14px;
+            background: #2c7be5;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn.small {
+            padding: 5px 8px;
+            font-size: 12px;
+        }
+
+        .btn.danger {
+            background: #e74c3c;
+        }
+
+        .btn.success {
+            background: #28a745;
+        }
+
+        /* Form */
+        form input, form select, form textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        /* Headings */
+        h2, h3 {
+            margin-top: 0;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <h2>Invoice System</h2>
+
+        <div class="nav-links">
+            <a href="{% url 'invoice_list' %}">Home</a>
+            <a href="{% url 'create_invoice' %}">Create Invoice</a>
+            <a href="/admin/">Admin</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="card">
+            {% block content %}
+            {% endblock %}
+        </div>
+    </div>
+
+</body>
+</html>

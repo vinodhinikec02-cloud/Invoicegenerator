@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+body {
+    font-family: DejaVu Sans, Arial, sans-serif;
+    font-size: 13px;
+    color: #333;
+    margin: 30px;
+}
+
+/* Header */
+.header {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.company-name {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Invoice title */
+.invoice-title {
+    text-align: right;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Info section */
+.info {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.info td {
+    padding: 4px 0;
+    vertical-align: top;
+}
+
+/* Items table */
+table.items {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+table.items th {
+    border: 1px solid  #2c7be5;
+    padding: 8px;
+    background: #2c7be5;
+    color: white;
+}
+
+table.items td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+    background-color: #f1efef;
+}
+
+/* Total box */
+.total-box {
+    margin-top: 20px;
+    width: 40%;
+    float: right;
+}
+
+.total-box table {
+    width: 100%;
+}
+
+.total-box td {
+    padding: 6px;
+}
+
+.total {
+    font-weight: bold;
+    border-top: 1px solid #000;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<table class="header">
+<tr>
+    <td>
+        <div class="company-name">
+            Vikaas Pvt Ltd
+        </div>
+        Tamil Nadu, India <br>
+        GSTIN: 33XXXXXXXXX
+    </td>
+
+    <td style="text-align:right;">
+        <div class="invoice-title">INVOICE</div>
+        <p><strong>Invoice No:</strong> {{ invoice.invoice_number }}</p>
+        <p><strong>Date:</strong> {{ invoice.date }}</p>
+    </td>
+</tr>
+</table>
+
+<!-- Customer Info -->
+<table class="info" width="100%">
+<tr>
+    <td>
+        <strong>Bill To:</strong><br>
+        {{ invoice.customer_name }}<br>
+        {{ invoice.email }}<br>
+        GST: {{ invoice.gst_number }}
+    </td>
+</tr>
+</table>
+
+<!-- Items Table -->
+<table class="items">
+<tr>
+    <th>#</th>
+    <th>Item</th>
+    <th>Qty</th>
+    <th>Price</th>
+    <th>Total</th>
+</tr>
+
+{% for item in invoice.items.all %}
+<tr>
+    <td>{{ forloop.counter }}</td>
+    <td>{{ item.name }}</td>
+    <td>{{ item.quantity }}</td>
+    <td>₹{{ item.price }}</td>
+    <td>₹{{ item.total }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<!-- Totals -->
+<div class="total-box">
+<table>
+<tr>
+    <td>Subtotal</td>
+    <td align="right">₹{{ invoice.subtotal }}</td>
+</tr>
+<tr>
+    <td>GST (18%)</td>
+    <td align="right">₹{{ invoice.gst_amount }}</td>
+</tr>
+<tr class="total">
+    <td>Grand Total</td>
+    <td align="right">₹{{ invoice.grand_total }}</td>
+</tr>
+</table>
+</div>
+
+</body>
+</html>
